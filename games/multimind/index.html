@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <script>(function(){try{var s=localStorage.getItem("cezeri_theme");var h=new Date().getHours();document.documentElement.setAttribute("data-theme",(s==="dark"||s==="light")?s:((h>=19||h<7)?"dark":"light"));}catch(e){}})();</script>
 </head>
-<body class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
+<body data-page-title-key="page_title_game" class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
 
   <!-- Header -->
   <header class="fixed top-0 left-0 right-0 z-50 site-header">
@@ -33,7 +33,7 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#45586B]">
-        <a href="../../index.html" class="hover:text-[#0F1B26] transition-colors duration-150">&larr; <span data-i18n="nav_games">Ana Sayfa</span></a>
+        <a href="../../index.html" class="hover:text-[#0F1B26] transition-colors duration-150">&larr; <span data-i18n="footer_home">Ana Sayfa</span></a>
         <a href="#trailer" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="nav_trailer">Tanıtım Videosu</a>
         <a href="#screenshots" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="nav_gallery">Ekran Görüntüleri</a>
         <a href="#intelligences" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="stat_int">Zekâ Alanları</a>
@@ -101,10 +101,10 @@
               <span data-i18n="play_store_btn">Google Play</span>
             </a>
 
-            <a href="https://apps.apple.com/" target="_blank" rel="noopener" class="btn-secondary h-12 px-6 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2.5">
+            <span aria-disabled="true" class="btn-secondary h-12 px-6 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2.5 opacity-60 cursor-not-allowed select-none">
               <svg class="w-4 h-4 fill-current text-[#0F1B26]" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.56-.69.94-1.64.84-2.6-.82.03-1.82.55-2.4 1.23-.52.6-.97 1.57-.85 2.49.92.07 1.85-.43 2.41-1.12z"/></svg>
-              <span data-i18n="app_store_btn">App Store</span>
-            </a>
+              <span data-i18n="app_store_btn">App Store (Pek Yakında)</span>
+            </span>
           </div>
 
           <p class="text-xs text-[#64788B]" data-i18n="store_rating_sub">
@@ -279,7 +279,7 @@
             <div class="rounded-xl p-6 bg-[#F4F8FB] border border-[#0F1B26]/10 space-y-4">
               <div class="flex items-center justify-between pb-3 border-b border-[#0F1B26]/10">
                 <span class="text-sm font-medium text-[#0F1B26]" id="game-report-name">Can (Matematiksel ve Mekânsal)</span>
-                <span class="text-xs font-mono-num text-[#0E7490]">Örnek profil</span>
+                <span class="text-xs font-mono-num text-[#0E7490]" id="game-report-badge">Örnek profil</span>
               </div>
 
               <div class="space-y-2">
@@ -456,7 +456,7 @@
         <span class="text-xs text-[#64788B] font-mono-num ml-2">&copy; <span class="current-year">2026</span></span>
       </div>
       <div class="flex flex-wrap items-center gap-5 text-xs">
-        <a href="../../index.html" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="nav_games">Ana Sayfa</a>
+        <a href="../../index.html" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="footer_home">Ana Sayfa</a>
         <a href="https://play.google.com/store/apps/details?id=com.CezeriGames.MultiMindKidsBrainGames" target="_blank" rel="noopener" class="text-[#15803D] font-medium hover:underline">Google Play</a>
         <a href="../../privacy-policy/index.html" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="footer_privacy">Gizlilik Politikası</a>
         <a href="../../terms/index.html" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="footer_terms">Kullanım Şartları</a>
@@ -473,69 +473,140 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       let radarGameInst = null;
-      const saved = localStorage.getItem("cezeri_lang") || "TR";
+      let currentProfileIdx = 0;
+      const getActiveLang = () => (typeof getSavedLanguage === "function" ? getSavedLanguage() : (localStorage.getItem("cezeri_lang") || "EN")).toUpperCase();
 
-      const detailsMap = {
-        0: {
-          name: "Can (Matematiksel ve Mekânsal)",
-          greeting: "Sevgili Ebeveyn,",
-          body: "Geleneksel tek tip testlerin aksine Can'ın zekâsı tek bir sayıya indirgenemez. Oyun içi 8 eksende toplanan veriler, onun desen ve geometri odaklı güçlü öğrenme kanalını açığa çıkarır.",
-          strength: "1. En güçlü alanlar",
-          strengthVal: "Mantıksal-Matematiksel (%95) ve Görsel-Mekânsal (%88). Problem çözerken desenleri ve yönleri hızla kavrıyor.",
-          growth: "2. Desteklenebilecek yönler",
-          growthVal: "Müziksel ve Sosyal alanlar. Ritimli oyunlar ve işbirlikli bulmacalarla dengeli gelişim sağlanabilir.",
-          tip: "3. Evde günlük oyun önerisi",
-          tipVal: "Birlikte legolarla bir su kanalı inşa edin; geometrik blokları sayarken arkada hafif bir müzik açarak her iki alanı köprüleyin."
+      const detailsByLang = {
+        TR: {
+          badge: "Örnek profil",
+          profiles: {
+            0: {
+              name: "Can (Matematiksel ve Mekânsal)",
+              greeting: "Sevgili Ebeveyn,",
+              body: "Geleneksel tek tip testlerin aksine Can'ın zekâsı tek bir sayıya indirgenemez. Oyun içi 8 eksende toplanan veriler, onun desen ve geometri odaklı güçlü öğrenme kanalını açığa çıkarır.",
+              strength: "1. En güçlü alanlar",
+              strengthVal: "Mantıksal-Matematiksel (%95) ve Görsel-Mekânsal (%88). Problem çözerken desenleri ve yönleri hızla kavrıyor.",
+              growth: "2. Desteklenebilecek yönler",
+              growthVal: "Müziksel ve Sosyal alanlar. Ritimli oyunlar ve işbirlikli bulmacalarla dengeli gelişim sağlanabilir.",
+              tip: "3. Evde günlük oyun önerisi",
+              tipVal: "Birlikte legolarla bir su kanalı inşa edin; geometrik blokları sayarken arkada hafif bir müzik açarak her iki alanı köprüleyin."
+            },
+            1: {
+              name: "Zeynep (Sözel ve Sosyal)",
+              greeting: "Sevgili Ebeveyn,",
+              body: "Zeynep'in zekâ profili yüksek empati, güçlü ifade yeteneği ve hikâye kurma becerisiyle öne çıkıyor. Oyunlarda diyalogları ve karakter duygularını hızla çözümlüyor.",
+              strength: "1. En güçlü alanlar",
+              strengthVal: "Sözel-Dilsel (%95) ve Kişilerarası-Sosyal (%90). Kelime haznesi ve grup içi iletişim sezgisi çok güçlü.",
+              growth: "2. Desteklenebilecek yönler",
+              growthVal: "Matematiksel mantık ve mekanik düzenekler. Sayıları hikâye kahramanlarına dönüştürerek eğlenceli hale getirebilirsiniz.",
+              tip: "3. Evde günlük oyun önerisi",
+              tipVal: "En sevdiği peluş oyuncaklarıyla bir kukla tiyatrosu kurun; biletleri birlikte numaralandırıp satarak matematik ve sosyal beceriyi harmanlayın."
+            },
+            2: {
+              name: "Ali (Kinestetik ve Mekânsal)",
+              greeting: "Sevgili Ebeveyn,",
+              body: "Ali dünyayı dokunarak, hissederek ve inşa ederek öğrenen bir kaşif. Dokunmatik ekrandaki hassas sıvı dökme ve dilimleme oyunlarında yüksek refleks gösteriyor.",
+              strength: "1. En güçlü alanlar",
+              strengthVal: "Bedensel-Kinestetik (%95) ve Görsel-Mekânsal (%85). Motor koordinasyonu ve parça birleştirme yeteneği güçlü.",
+              growth: "2. Desteklenebilecek yönler",
+              growthVal: "Sözel ifade ve uzun süre odaklanma. Hareket halindeyken öğrenmesini destekleyecek aktif oyunlar kurgulanabilir.",
+              tip: "3. Evde günlük oyun önerisi",
+              tipVal: "Oturma odasında minderlerden bir parkur kurun; her istasyonda bir kelime kartı bularak hedefe ulaşmasını isteyin."
+            },
+            3: {
+              name: "Elif (Müziksel ve İçsel)",
+              greeting: "Sevgili Ebeveyn,",
+              body: "Elif güçlü bir duygusal sezgiye, zengin iç dünyaya ve hassas ritim algısına sahip. Melodi eşleştirme ve ses örüntüsü bulmacalarında yüksek doğruluk sergiliyor.",
+              strength: "1. En güçlü alanlar",
+              strengthVal: "Müziksel-Ritmik (%95) ve İçsel-Bireysel (%90). Kendi duygularını tanıma ve ses harmonilerini ayırt etme gücü yüksek.",
+              growth: "2. Desteklenebilecek yönler",
+              growthVal: "Geniş sosyal gruplarda kendini ifade etme. Bireysel oyun güvenini aşama aşama küçük arkadaş gruplarına taşımak faydalıdır.",
+              tip: "3. Evde günlük oyun önerisi",
+              tipVal: "Birlikte bir günlüğü çizimlerle ve hafif bir arka plan müziği eşliğinde doldurun; hissettiği duyguları notalara veya renklere dökmesini isteyin."
+            },
+            4: {
+              name: "Mert (Doğal ve Mantıksal)",
+              greeting: "Sevgili Ebeveyn,",
+              body: "Mert doğadaki canlıları, ekosistemleri ve sebep-sonuç zincirlerini merakla inceleyen bir gözlemci. Sınıflandırma ve döngü bulmacalarında öne çıkıyor.",
+              strength: "1. En güçlü alanlar",
+              strengthVal: "Doğacı-Doğal (%95) ve Mantıksal-Matematiksel (%85). Kategorizasyon ve hayvan/bitki habitatı eşleştirme becerisi güçlü.",
+              growth: "2. Desteklenebilecek yönler",
+              growthVal: "Müziksel duyarlılık ve sanatsal ifade. Doğa seslerini kaydedip dinleyerek ritim algısını pekiştirebilirsiniz.",
+              tip: "3. Evde günlük oyun önerisi",
+              tipVal: "Parkta yaprak ve kozalak toplayarak bir doğa koleksiyonu albümü hazırlayın; her nesnenin boyutunu ölçüp türüne göre dosyalayın."
+            }
+          }
         },
-        1: {
-          name: "Zeynep (Sözel ve Sosyal)",
-          greeting: "Sevgili Ebeveyn,",
-          body: "Zeynep'in zekâ profili yüksek empati, güçlü ifade yeteneği ve hikâye kurma becerisiyle öne çıkıyor. Oyunlarda diyalogları ve karakter duygularını hızla çözümlüyor.",
-          strength: "1. En güçlü alanlar",
-          strengthVal: "Sözel-Dilsel (%95) ve Kişilerarası-Sosyal (%90). Kelime haznesi ve grup içi iletişim sezgisi çok güçlü.",
-          growth: "2. Desteklenebilecek yönler",
-          growthVal: "Matematiksel mantık ve mekanik düzenekler. Sayıları hikâye kahramanlarına dönüştürerek eğlenceli hale getirebilirsiniz.",
-          tip: "3. Evde günlük oyun önerisi",
-          tipVal: "En sevdiği peluş oyuncaklarıyla bir kukla tiyatrosu kurun; biletleri birlikte numaralandırıp satarak matematik ve sosyal beceriyi harmanlayın."
-        },
-        2: {
-          name: "Ali (Kinestetik ve Mekânsal)",
-          greeting: "Sevgili Ebeveyn,",
-          body: "Ali dünyayı dokunarak, hissederek ve inşa ederek öğrenen bir kaşif. Dokunmatik ekrandaki hassas sıvı dökme ve dilimleme oyunlarında yüksek refleks gösteriyor.",
-          strength: "1. En güçlü alanlar",
-          strengthVal: "Bedensel-Kinestetik (%95) ve Görsel-Mekânsal (%85). Motor koordinasyonu ve parça birleştirme yeteneği güçlü.",
-          growth: "2. Desteklenebilecek yönler",
-          growthVal: "Sözel ifade ve uzun süre odaklanma. Hareket halindeyken öğrenmesini destekleyecek aktif oyunlar kurgulanabilir.",
-          tip: "3. Evde günlük oyun önerisi",
-          tipVal: "Oturma odasında minderlerden bir parkur kurun; her istasyonda bir kelime kartı bularak hedefe ulaşmasını isteyin."
-        },
-        3: {
-          name: "Elif (Müziksel ve İçsel)",
-          greeting: "Sevgili Ebeveyn,",
-          body: "Elif güçlü bir duygusal sezgiye, zengin iç dünyaya ve hassas ritim algısına sahip. Melodi eşleştirme ve ses örüntüsü bulmacalarında yüksek doğruluk sergiliyor.",
-          strength: "1. En güçlü alanlar",
-          strengthVal: "Müziksel-Ritmik (%95) ve İçsel-Bireysel (%90). Kendi duygularını tanıma ve ses harmonilerini ayırt etme gücü yüksek.",
-          growth: "2. Desteklenebilecek yönler",
-          growthVal: "Geniş sosyal gruplarda kendini ifade etme. Bireysel oyun güvenini aşama aşama küçük arkadaş gruplarına taşımak faydalıdır.",
-          tip: "3. Evde günlük oyun önerisi",
-          tipVal: "Birlikte bir günlüğü çizimlerle ve hafif bir arka plan müziği eşliğinde doldurun; hissettiği duyguları notalara veya renklere dökmesini isteyin."
-        },
-        4: {
-          name: "Mert (Doğal ve Mantıksal)",
-          greeting: "Sevgili Ebeveyn,",
-          body: "Mert doğadaki canlıları, ekosistemleri ve sebep-sonuç zincirlerini merakla inceleyen bir gözlemci. Sınıflandırma ve döngü bulmacalarında öne çıkıyor.",
-          strength: "1. En güçlü alanlar",
-          strengthVal: "Doğacı-Doğal (%95) ve Mantıksal-Matematiksel (%85). Kategorizasyon ve hayvan/bitki habitatı eşleştirme becerisi güçlü.",
-          growth: "2. Desteklenebilecek yönler",
-          growthVal: "Müziksel duyarlılık ve sanatsal ifade. Doğa seslerini kaydedip dinleyerek ritim algısını pekiştirebilirsiniz.",
-          tip: "3. Evde günlük oyun önerisi",
-          tipVal: "Parkta yaprak ve kozalak toplayarak bir doğa koleksiyonu albümü hazırlayın; her nesnenin boyutunu ölçüp türüne göre dosyalayın."
+        EN: {
+          badge: "Sample profile",
+          profiles: {
+            0: {
+              name: "Leo (Logical & Spatial)",
+              greeting: "Dear Parent,",
+              body: "Unlike one-dimensional tests, Leo's intelligence cannot be reduced to a single score. Data gathered across 8 in-game axes reveals his strong pattern and geometry-focused learning style.",
+              strength: "1. Strongest areas",
+              strengthVal: "Logical-Mathematical (95%) and Visual-Spatial (88%). Quickly grasps patterns, spatial directions, and sequences.",
+              growth: "2. Areas to support",
+              growthVal: "Musical and Social domains. Rhythm games and collaborative puzzles help build balanced development.",
+              tip: "3. Daily play idea at home",
+              tipVal: "Build a water channel together using blocks; count geometric pieces while playing soft background music to bridge both areas."
+            },
+            1: {
+              name: "Sophia (Verbal & Social)",
+              greeting: "Dear Parent,",
+              body: "Sophia's profile stands out with high empathy, expressive communication, and storytelling skills. She quickly decodes dialogue and character emotions in games.",
+              strength: "1. Strongest areas",
+              strengthVal: "Verbal-Linguistic (95%) and Interpersonal-Social (90%). Strong vocabulary and intuitive group communication.",
+              growth: "2. Areas to support",
+              growthVal: "Mathematical logic and mechanical systems. Turn numbers into story characters to make logic feel playful.",
+              tip: "3. Daily play idea at home",
+              tipVal: "Set up a puppet theater with her favorite plush toys; number and sell tickets together to blend math with social play."
+            },
+            2: {
+              name: "Lucas (Kinesthetic & Spatial)",
+              greeting: "Dear Parent,",
+              body: "Lucas is a hands-on explorer who learns by touching, feeling, and building. He shows strong reflexes in precision pouring and slicing tactile games.",
+              strength: "1. Strongest areas",
+              strengthVal: "Bodily-Kinesthetic (95%) and Visual-Spatial (85%). Strong motor coordination and shape assembly skills.",
+              growth: "2. Areas to support",
+              growthVal: "Verbal expression and sustained focus. Active movement-based games can support learning while staying engaged.",
+              tip: "3. Daily play idea at home",
+              tipVal: "Create a cushion obstacle course in the living room; ask him to find a word card at each station on the way to the finish."
+            },
+            3: {
+              name: "Maya (Musical & Intrapersonal)",
+              greeting: "Dear Parent,",
+              body: "Maya has strong emotional intuition, a rich inner world, and sharp rhythm perception. She achieves high accuracy in melody matching and sound pattern puzzles.",
+              strength: "1. Strongest areas",
+              strengthVal: "Musical-Rhythmic (95%) and Intrapersonal (90%). Strong self-awareness and ability to distinguish tonal harmonies.",
+              growth: "2. Areas to support",
+              growthVal: "Expressing herself in larger social groups. Gradually bringing her solo play confidence into small peer groups helps.",
+              tip: "3. Daily play idea at home",
+              tipVal: "Fill a drawing journal together with soft background music; invite her to express her feelings through colors or musical notes."
+            },
+            4: {
+              name: "Noah (Naturalist & Logical)",
+              greeting: "Dear Parent,",
+              body: "Noah is a curious observer of nature, ecosystems, and cause-and-effect chains. He excels in classification and life-cycle puzzles.",
+              strength: "1. Strongest areas",
+              strengthVal: "Naturalist (95%) and Logical-Mathematical (85%). Strong categorization and animal/plant habitat matching skills.",
+              growth: "2. Areas to support",
+              growthVal: "Musical sensitivity and artistic expression. Recording and listening to nature sounds together can reinforce rhythm awareness.",
+              tip: "3. Daily play idea at home",
+              tipVal: "Collect leaves and pinecones at the park to make a nature album; measure each item's size and sort them by type."
+            }
+          }
         }
       };
 
       function updateCard(idx) {
-        const d = detailsMap[idx];
+        currentProfileIdx = idx;
+        const lang = getActiveLang();
+        const langSet = detailsByLang[lang] || detailsByLang.EN;
+        const d = langSet.profiles[idx];
         if (!d) return;
+        const badgeEl = document.getElementById("game-report-badge");
+        if (badgeEl) badgeEl.textContent = langSet.badge;
         document.getElementById("game-report-name").textContent = d.name;
         document.getElementById("game-report-greeting").textContent = d.greeting;
         document.getElementById("game-report-body").textContent = d.body;
@@ -548,12 +619,14 @@
       }
 
       try {
+        const initLang = getActiveLang();
         radarGameInst = new IntelligenceRadar('game-feature-radar-widget', {
           showProfileTabs: true,
           iconBasePath: '../../assets/images/radar/',
-          lang: saved.toLowerCase(),
+          lang: initLang.toLowerCase(),
           initialProfileIndex: 0
         });
+        updateCard(0);
 
         document.getElementById('game-feature-radar-widget').addEventListener('radarProfileChanged', (e) => {
           updateCard(e.detail.profileIdx);
@@ -563,6 +636,7 @@
           btn.addEventListener('click', () => {
             const code = btn.getAttribute('data-lang');
             if (radarGameInst && code) radarGameInst.setLanguage(code);
+            setTimeout(() => updateCard(currentProfileIdx), 0);
           });
         });
       } catch (e) {

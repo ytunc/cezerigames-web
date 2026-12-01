@@ -27,8 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('theme-toggle-btn');
     if (btn) {
       btn.innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Gündüz moduna geç' : 'Gece moduna geç');
-      btn.setAttribute('title', theme === 'dark' ? 'Gündüz modu' : 'Gece modu');
+      const lang = (localStorage.getItem('cezeri_lang') || 'EN').toUpperCase();
+      const tData = (typeof I18N_DATA !== 'undefined' && I18N_DATA[lang]) ? I18N_DATA[lang] : null;
+      const label = theme === 'dark'
+        ? (tData && tData.theme_to_light ? tData.theme_to_light : 'Switch to light mode')
+        : (tData && tData.theme_to_dark ? tData.theme_to_dark : 'Switch to dark mode');
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
     }
   }
 
@@ -115,7 +120,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = btn.getAttribute('data-email') || 'support@cezerigames.com';
       navigator.clipboard.writeText(email).then(() => {
         const originalHTML = btn.innerHTML;
-        btn.innerHTML = `<svg class="w-4 h-4 text-[#15803D] inline shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Kopyalandı</span>`;
+        const lang = (localStorage.getItem('cezeri_lang') || 'EN').toUpperCase();
+        const tData = (typeof I18N_DATA !== 'undefined' && I18N_DATA[lang]) ? I18N_DATA[lang] : null;
+        const copiedLabel = (tData && tData.copied_label) ? tData.copied_label : 'Copied';
+        btn.innerHTML = `<svg class="w-4 h-4 text-[#15803D] inline shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${copiedLabel}</span>`;
         setTimeout(() => {
           btn.innerHTML = originalHTML;
         }, 2000);

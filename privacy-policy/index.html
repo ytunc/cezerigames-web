@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>(function(){try{var s=localStorage.getItem("cezeri_theme");var h=new Date().getHours();document.documentElement.setAttribute("data-theme",(s==="dark"||s==="light")?s:((h>=19||h<7)?"dark":"light"));}catch(e){}})();</script>
 </head>
-<body class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
+<body data-page-title-key="page_title_privacy" class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
 
   <header class="fixed top-0 left-0 right-0 z-50 site-header">
     <div class="max-w-5xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -26,7 +26,7 @@
       </a>
 
       <a href="../index.html" class="text-xs font-medium text-[#45586B] hover:text-[#0F1B26] transition-colors duration-150">
-        &larr; Ana Sayfaya Dön
+        &larr; <span data-i18n="footer_home">Ana Sayfa</span>
       </a>
     </div>
   </header>
@@ -37,13 +37,20 @@
       <header class="space-y-3 pb-8 border-b border-[#0F1B26]/10">
         <div class="section-kicker">
           <span class="draft-index">01</span>
-          <span>Yasal ve mağaza güvenlik standartları</span>
+          <span class="legal-tr">Yasal ve mağaza güvenlik standartları</span>
+          <span class="legal-en hidden">Legal & Store Safety Standards</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0F1B26]">Gizlilik Politikası (Privacy Policy)</h1>
-        <p class="text-xs font-mono-num text-[#64788B]">Son güncelleme: 17 Kasım 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0F1B26]">
+          <span class="legal-tr">Gizlilik Politikası (Privacy Policy)</span>
+          <span class="legal-en hidden">Privacy Policy</span>
+        </h1>
+        <p class="text-xs font-mono-num text-[#64788B]">
+          <span class="legal-tr">Son güncelleme: 17 Kasım 2026</span>
+          <span class="legal-en hidden">Last updated: November 17, 2026</span>
+        </p>
       </header>
 
-      <div class="article-prose max-w-none pt-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <div class="legal-tr article-prose max-w-none pt-8 space-y-6 text-sm sm:text-base leading-relaxed">
         <p>
           <strong>Cezeri Games</strong> ("biz", "stüdyo" veya "şirket"), kullanıcılarımızın ve özellikle çocuk oyuncularımızın gizliliğini korumayı en temel ilke olarak benimser. Bu Gizlilik Politikası, başta <strong>MultiMind Kids: Brain Games</strong> olmak üzere Cezeri Games tarafından geliştirilen tüm mobil uygulamalar ve <strong>cezerigames.com</strong> web sitesi için geçerlidir.
         </p>
@@ -99,6 +106,58 @@
         </div>
       </div>
 
+      <div class="legal-en hidden article-prose max-w-none pt-8 space-y-6 text-sm sm:text-base leading-relaxed">
+        <p>
+          <strong>Cezeri Games</strong> ("we", "our", or "the studio") is committed to protecting the privacy of our users, especially children. This Privacy Policy applies to all mobile applications developed by Cezeri Games, including <strong>MultiMind Kids: Brain Games</strong>, and the <strong>cezerigames.com</strong> website.
+        </p>
+
+        <div class="surface-card rounded-xl p-6 border-l-4 border-l-[#0E7490] my-6">
+          <h2 class="text-base font-medium text-[#0F1B26] mb-2">Children's Privacy &amp; COPPA / GDPR-K Compliance</h2>
+          <p class="text-xs sm:text-sm text-[#45586B] mb-0">
+            Our games are designed for children. We strictly comply with the U.S. Children's Online Privacy Protection Act (<strong>COPPA</strong>), the EU General Data Protection Regulation (<strong>GDPR-K</strong>), Apple App Store Kids Category, and the Google Play Families Policy.
+          </p>
+        </div>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">1. Information We Collect</h2>
+        <p>By design, Cezeri Games follows strict <strong>data minimization</strong>:</p>
+        <ul class="list-disc pl-5 space-y-2 text-[#45586B]">
+          <li><strong>No personal information collected:</strong> We do not request, collect, or store personally identifiable information such as children's full names, email addresses, home addresses, phone numbers, or school information.</li>
+          <li><strong>Device and progress data:</strong> Game levels, earned stars, and settings (sound, language) are stored locally on your device and are not sold or shared with third-party advertisers.</li>
+          <li><strong>Camera, microphone, and location:</strong> Our games never request access to location, microphone, photos, or camera.</li>
+        </ul>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">2. Advertising and Third-Party Trackers</h2>
+        <p>In our children's games (MultiMind Kids):</p>
+        <ul class="list-disc pl-5 space-y-2 text-[#45586B]">
+          <li>There are no behavioral (targeted) advertising networks.</li>
+          <li>There are no disruptive pop-up or video ads that children could accidentally tap.</li>
+          <li>No external cross-app or cross-site tracking libraries are used.</li>
+        </ul>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">3. Email Communications</h2>
+        <p>
+          When you contact us for support (for example by emailing <code>support@cezerigames.com</code>), your email address is used solely to respond to your inquiry and is never added to mailing lists or shared with third parties.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">4. Security</h2>
+        <p>
+          Protecting your data is our highest priority. Our website is served behind Cloudflare protection with end-to-end SSL (HTTPS) encryption.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">5. Parental Rights</h2>
+        <p>
+          Parents retain full control over their child's in-game data and privacy. You may contact us at any time for inquiries or reset local game data from your device settings.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">6. Contact Information</h2>
+        <p>If you have any questions about this Privacy Policy or child safety, please contact us directly:</p>
+        <div class="surface-card rounded-xl p-5 text-sm text-[#45586B] space-y-1">
+          <p class="font-medium text-[#0F1B26]">Cezeri Games Studio</p>
+          <p>Web: <a href="https://cezerigames.com" class="text-[#0E7490] hover:underline">https://cezerigames.com</a></p>
+          <p>Email: <a href="mailto:support@cezerigames.com" class="text-[#0E7490] hover:underline">support@cezerigames.com</a></p>
+        </div>
+      </div>
+
     </div>
   </main>
 
@@ -109,12 +168,20 @@
         <span class="font-semibold text-sm text-[#0F1B26] font-['Bricolage_Grotesque']">Cezeri Games</span>
       </div>
       <p class="text-xs font-mono-num text-[#64788B]">
-        &copy; <span class="current-year">2026</span> Cezeri Games. Tüm hakları saklıdır.
+        &copy; <span class="current-year">2026</span> <span data-i18n="footer_rights">Cezeri Games. Tüm hakları saklıdır.</span>
       </p>
     </div>
   </footer>
 
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var lang = (typeof getSavedLanguage === "function" ? getSavedLanguage() : "EN").toUpperCase();
+      var isTr = lang === "TR";
+      document.querySelectorAll(".legal-tr").forEach(function (el) { el.classList.toggle("hidden", !isTr); });
+      document.querySelectorAll(".legal-en").forEach(function (el) { el.classList.toggle("hidden", isTr); });
+    });
+  </script>
 </body>
 </html>

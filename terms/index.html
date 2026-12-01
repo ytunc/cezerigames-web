@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>(function(){try{var s=localStorage.getItem("cezeri_theme");var h=new Date().getHours();document.documentElement.setAttribute("data-theme",(s==="dark"||s==="light")?s:((h>=19||h<7)?"dark":"light"));}catch(e){}})();</script>
 </head>
-<body class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
+<body data-page-title-key="page_title_terms" class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
 
   <header class="fixed top-0 left-0 right-0 z-50 site-header">
     <div class="max-w-5xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -26,7 +26,7 @@
       </a>
 
       <a href="../index.html" class="text-xs font-medium text-[#45586B] hover:text-[#0F1B26] transition-colors duration-150">
-        &larr; Ana Sayfaya Dön
+        &larr; <span data-i18n="footer_home">Ana Sayfa</span>
       </a>
     </div>
   </header>
@@ -37,13 +37,20 @@
       <header class="space-y-3 pb-8 border-b border-[#0F1B26]/10">
         <div class="section-kicker">
           <span class="draft-index">01</span>
-          <span>Hizmet sözleşmesi</span>
+          <span class="legal-tr">Hizmet sözleşmesi</span>
+          <span class="legal-en hidden">Terms &amp; Conditions</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0F1B26]">Kullanım Şartları (Terms of Service)</h1>
-        <p class="text-xs font-mono-num text-[#64788B]">Son güncelleme: 17 Kasım 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0F1B26]">
+          <span class="legal-tr">Kullanım Şartları (Terms of Service)</span>
+          <span class="legal-en hidden">Terms of Service</span>
+        </h1>
+        <p class="text-xs font-mono-num text-[#64788B]">
+          <span class="legal-tr">Son güncelleme: 17 Kasım 2026</span>
+          <span class="legal-en hidden">Last updated: November 17, 2026</span>
+        </p>
       </header>
 
-      <div class="article-prose max-w-none pt-8 space-y-6 text-sm sm:text-base leading-relaxed">
+      <div class="legal-tr article-prose max-w-none pt-8 space-y-6 text-sm sm:text-base leading-relaxed">
         <p>
           Cezeri Games ("biz", "bizim") web sitesini ve <strong>MultiMind Kids: Brain Games</strong> dahil tüm mobil uygulamalarımızı kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.
         </p>
@@ -74,6 +81,37 @@
         </p>
       </div>
 
+      <div class="legal-en hidden article-prose max-w-none pt-8 space-y-6 text-sm sm:text-base leading-relaxed">
+        <p>
+          By accessing the Cezeri Games ("we", "our") website and any of our mobile applications, including <strong>MultiMind Kids: Brain Games</strong>, you agree to the following terms.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">1. Intellectual Property Rights</h2>
+        <p>
+          All graphics, logos, characters, sound effects, music, source code, and gameplay mechanics featured in our games and website are the proprietary intellectual property of Cezeri Games. They may not be copied, reproduced, or used commercially without authorization.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">2. License and Permitted Use</h2>
+        <p>
+          When you download our applications, you are granted a personal, non-commercial, non-transferable license to use them. Reverse engineering, decompiling, or redistributing game files is prohibited.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">3. Parental Responsibility</h2>
+        <p>
+          Our games are designed for children. Parents and legal guardians are responsible for supervising device-level in-app purchase settings and children's screen time.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">4. Changes to Terms</h2>
+        <p>
+          Cezeri Games reserves the right to update these terms with or without prior notice.
+        </p>
+
+        <h2 class="text-xl font-medium text-[#0F1B26] pt-4">5. Contact</h2>
+        <p>
+          For any questions regarding these Terms of Service, please contact: <a href="mailto:support@cezerigames.com" class="text-[#0E7490] hover:underline">support@cezerigames.com</a>
+        </p>
+      </div>
+
     </div>
   </main>
 
@@ -84,12 +122,20 @@
         <span class="font-semibold text-sm text-[#0F1B26] font-['Bricolage_Grotesque']">Cezeri Games</span>
       </div>
       <p class="text-xs font-mono-num text-[#64788B]">
-        &copy; <span class="current-year">2026</span> Cezeri Games. Tüm hakları saklıdır.
+        &copy; <span class="current-year">2026</span> <span data-i18n="footer_rights">Cezeri Games. Tüm hakları saklıdır.</span>
       </p>
     </div>
   </footer>
 
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var lang = (typeof getSavedLanguage === "function" ? getSavedLanguage() : "EN").toUpperCase();
+      var isTr = lang === "TR";
+      document.querySelectorAll(".legal-tr").forEach(function (el) { el.classList.toggle("hidden", !isTr); });
+      document.querySelectorAll(".legal-en").forEach(function (el) { el.classList.toggle("hidden", isTr); });
+    });
+  </script>
 </body>
 </html>

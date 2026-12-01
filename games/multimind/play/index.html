@@ -25,7 +25,8 @@
     .player-stage {
       position: relative;
       width: 100%;
-      max-width: min(100%, calc((100vh - 145px) * 1.5));
+      max-width: min(100%, calc((100vh - 195px) * 1.5));
+      max-height: calc(100vh - 195px);
       aspect-ratio: 3 / 2;
       margin: 0 auto;
       background: #0b1220;
@@ -105,7 +106,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
+<body data-page-title-key="page_title_play" class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
 
   <!-- Header -->
   <header class="fixed top-0 left-0 right-0 z-50 site-header">
@@ -132,7 +133,7 @@
             <span class="lang-current-label font-mono-num text-xs font-medium text-[#0F1B26]">TR</span>
             <svg class="w-3.5 h-3.5 text-[#64788B]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
           </button>
-          <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-40 rounded-xl bg-white border border-[#0F1B26]/10 shadow-[0_8px_24px_rgba(15,27,38,0.08)] py-1.5 z-50">
+          <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-40 rounded-xl bg-white border border-[#0F1B26]/10 shadow-xl py-1.5 z-[60]">
             <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="TR"><span>Türkçe</span><span class="font-mono-num text-[11px] opacity-70">TR</span></button>
             <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="EN"><span>English</span><span class="font-mono-num text-[11px] opacity-70">EN</span></button>
             <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="DE"><span>Deutsch</span><span class="font-mono-num text-[11px] opacity-70">DE</span></button>
@@ -159,9 +160,9 @@
         <a href="https://play.google.com/store/apps/details?id=com.CezeriGames.MultiMindKidsBrainGames" target="_blank" rel="noopener" class="btn-secondary h-9 px-3.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
           <span data-i18n="play_store_btn">Google Play</span>
         </a>
-        <a href="https://apps.apple.com/" target="_blank" rel="noopener" class="btn-secondary h-9 px-3.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
-          <span data-i18n="app_store_btn">App Store</span>
-        </a>
+        <span aria-disabled="true" class="btn-secondary h-9 px-3.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 opacity-60 cursor-not-allowed select-none">
+          <span data-i18n="app_store_btn">App Store (Pek Yakında)</span>
+        </span>
       </div>
     </div>
 

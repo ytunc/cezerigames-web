@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="./assets/css/style.css">
   <script>(function(){try{var s=localStorage.getItem("cezeri_theme");var h=new Date().getHours();document.documentElement.setAttribute("data-theme",(s==="dark"||s==="light")?s:((h>=19||h<7)?"dark":"light"));}catch(e){}})();</script>
 </head>
-<body class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
+<body data-page-title-key="page_title_home" class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
 
   <!-- ===================================================================
        1. NAVIGATION
@@ -256,7 +256,7 @@
 
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="quiet-tag" data-i18n="game_status_live">Yayında</span>
-              <span class="text-xs font-mono-num text-[#64788B]">iOS · Android</span>
+              <span class="text-xs font-mono-num text-[#64788B]" data-i18n="platforms_live">Android · Web · iOS Yakında</span>
             </div>
 
             <div class="flex items-center gap-3 mb-3">
@@ -712,7 +712,7 @@
         <div>
           <h3 class="text-xs font-medium text-[#0F1B26] mb-3" data-i18n="footer_quick_menu">Hızlı menü</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="./index.html" class="hover:text-[#0F1B26] transition-colors duration-150">Ana Sayfa</a></li>
+            <li><a href="./index.html" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="footer_home">Ana Sayfa</a></li>
             <li><a href="#games" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="nav_games">Oyunlarımız</a></li>
             <li><a href="./games/multimind/index.html" class="text-[#0E7490] hover:text-[#0A5C73] font-medium">MultiMind Kids</a></li>
             <li><a href="#gallery" class="hover:text-[#0F1B26] transition-colors duration-150" data-i18n="nav_gallery">Galeri</a></li>
