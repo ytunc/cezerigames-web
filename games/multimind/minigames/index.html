@@ -118,15 +118,17 @@
         var map = new Map();
         for (var i = 0; i < rawGames.length; i++) {
           var g = rawGames[i];
-          var match = g.key.match(/^(.*)_(1|2|3)$/);
-          var baseKey = match ? match[1] : g.key;
-          var levelIdx = match ? Number(match[2]) : 1;
+          var lvlMatch = g.key.match(/_(1|2|3)$/);
+          var levelIdx = lvlMatch ? Number(lvlMatch[1]) : (g.level >= 1 && g.level <= 3 ? g.level : 1);
+          var baseKey = (g.baseName || g.key.replace(/^\d+_/, "").replace(/_(1|2|3|4|5)$/i, "")).toLowerCase();
 
           if (!map.has(baseKey)) {
             map.set(baseKey, { baseKey: baseKey, primary: g, variants: {} });
           }
           var group = map.get(baseKey);
-          group.variants[levelIdx] = g.key;
+          if (!group.variants[levelIdx]) {
+            group.variants[levelIdx] = g.key;
+          }
           if (!group.primary.icon && g.icon) group.primary = g;
         }
         return Array.from(map.values());
