@@ -102,7 +102,9 @@
       }
 
       var params = new URLSearchParams(window.location.search || "");
-      var currentLang = normalizeLang(params.get("lang") || "tr");
+      var storedLang = "";
+      try { storedLang = localStorage.getItem("cezeri_lang") || ""; } catch (e) {}
+      var currentLang = normalizeLang(params.get("lang") || storedLang || "en");
       var selectedIntel = "ALL";
       var searchQuery = "";
       var groupedGames = [];
@@ -182,7 +184,9 @@
           var card = document.createElement("div");
           card.className = "rounded-2xl bg-white border border-[#0F1B26]/10 hover:border-[#0E7490]/50 p-4 flex flex-col justify-between transition shadow-sm hover:shadow-md";
 
-          var badges = (g.intelligences || []).slice(0, 3).map(function (intel) {
+          var badges = (g.intelligences || []).filter(function (intel) {
+            return intel && intel !== "None";
+          }).slice(0, 3).map(function (intel) {
             var label = (INTEL_LABELS[intel] && INTEL_LABELS[intel][currentLang]) || intel;
             return '<span class="px-2 py-0.5 rounded-md bg-[#E0F4F8] text-[#0E7490] text-[11px] font-medium">' + label + "</span>";
           }).join("");
