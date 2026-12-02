@@ -120,6 +120,10 @@
         <a href="../index.html" class="hidden sm:inline text-sm font-medium text-[#45586B] hover:text-[#0E7490] transition-colors">
           &larr; MultiMind Kids
         </a>
+        <span class="hidden sm:inline text-[#64788B]/50">/</span>
+        <a href="../minigames/index.html" class="hidden sm:inline text-sm font-medium text-[#0E7490] hover:underline transition-colors">
+          Mini Games
+        </a>
       </div>
 
       <div class="flex items-center gap-2.5">
@@ -187,6 +191,7 @@
 
   <script src="../../../assets/js/i18n.js"></script>
   <script src="../../../assets/js/main.js"></script>
+  <script src="./play-integration.js"></script>
   <script>
     (function () {
       var CDN_BASE = "https://cdn.cezerigames.com/WebGLPlayer";
@@ -229,7 +234,8 @@
           var pct = Math.round(progress * 100);
           fill.style.width = pct + "%";
           text.textContent = pct + "%";
-        }).then(function () {
+        }).then(function (instance) {
+          window.unityInstance = instance;
           overlay.classList.add("hidden");
           setTimeout(function () { overlay.remove(); }, 400);
         }).catch(function (message) {

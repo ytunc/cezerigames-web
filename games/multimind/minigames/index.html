@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiMind Kids — Mini Oyunlar | Cezeri Games</title>
+  <meta name="description" content="MultiMind Kids eğitici mini oyunlarını çoklu zeka türüne göre filtreleyin ve tarayıcıda 6 dilde anında oynayın.">
+
+  <link rel="icon" type="image/png" href="../../../assets/images/favicon.png">
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script>(function(){try{var s=localStorage.getItem("cezeri_theme");var h=new Date().getHours();document.documentElement.setAttribute("data-theme",(s==="dark"||s==="light")?s:((h>=19||h<7)?"dark":"light"));}catch(e){}})();</script>
+</head>
+<body class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
+
+  <header class="fixed top-0 left-0 right-0 z-50 site-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../../../index.html" class="flex items-center gap-2.5 shrink-0">
+          <img src="../../../assets/images/logo.png" alt="Cezeri Games" width="34" height="34" class="h-8 w-8 object-contain">
+          <span class="text-base font-semibold tracking-tight text-[#0F1B26] font-['Bricolage_Grotesque']">Cezeri Games</span>
+        </a>
+        <span class="hidden sm:inline text-[#64788B]/50">/</span>
+        <a href="../index.html" class="hidden sm:inline text-sm font-medium text-[#45586B] hover:text-[#0E7490] transition-colors shrink-0">MultiMind Kids</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <input id="search-input" type="search" placeholder="Oyun ara..."
+          class="w-36 sm:w-56 h-9 px-3 rounded-lg bg-white border border-[#0F1B26]/10 text-xs text-[#0F1B26] placeholder-[#64788B] focus:outline-none focus:border-[#0E7490]">
+
+        <div class="relative">
+          <button id="lang-trigger" type="button" class="flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-white hover:bg-[#EAF2F7] text-[#45586B] border border-[#0F1B26]/10 text-xs font-medium transition-colors duration-150">
+            <span class="lang-current-label font-mono-num text-xs font-medium text-[#0F1B26]">TR</span>
+            <svg class="w-3.5 h-3.5 text-[#64788B]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-40 rounded-xl bg-white border border-[#0F1B26]/10 shadow-xl py-1.5 z-[60]">
+            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="TR"><span>Türkçe</span><span class="font-mono-num text-[11px] opacity70">TR</span></button>
+            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="EN"><span>English</span><span class="font-mono-num text-[11px] opacity-70">EN</span></button>
+            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="DE"><span>Deutsch</span><span class="font-mono-num text-[11px] opacity-70">DE</span></button>
+            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="FR"><span>Français</span><span class="font-mono-num text-[11px] opacity-70">FR</span></button>
+            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="ES"><span>Español</span><span class="font-mono-num text-[11px] opacity-70">ES</span></button>
+            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="PR"><span>Português</span><span class="font-mono-num text-[11px] opacity-70">PT</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="mb-6">
+      <h1 id="hero-title" class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#0F1B26] font-['Bricolage_Grotesque'] mb-2">
+        MultiMind Mini Oyunları
+      </h1>
+      <p id="hero-desc" class="text-sm sm:text-base text-[#45586B] max-w-2xl">
+        Çoklu Zeka Kuramı temelli eğitici mini oyunları tarayıcıda anında, reklamsız ve 6 dilde oyna.
+      </p>
+    </div>
+
+    <div id="intel-filters" class="flex flex-wrap gap-2 mb-5"></div>
+    <div id="stats-bar" class="text-xs font-medium text-[#64788B] mb-5"></div>
+    <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  </main>
+
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+  <script>
+    (function () {
+      var CATALOG_URL = "../games-catalog.json";
+      var ICONS_BASE = "../icons/";
+      var PLAY_BASE = "../play/index.html";
+
+      var UI_TEXT = {
+        tr: { title: "MultiMind Mini Oyunları", desc: "Çoklu Zeka Kuramı temelli eğitici mini oyunları tarayıcıda anında, reklamsız ve 6 dilde oyna.", search: "Oyun ara...", all: "Tümü", play: "Oyna", easy: "Kolay", medium: "Orta", hard: "Zor", showing: "{n} mini oyun listeleniyor" },
+        en: { title: "MultiMind Mini Games", desc: "Play ad-free educational brain games based on Multiple Intelligences instantly in your browser in 6 languages.", search: "Search games...", all: "All", play: "Play", easy: "Easy", medium: "Medium", hard: "Hard", showing: "Showing {n} mini games" },
+        de: { title: "MultiMind Minispiele", desc: "Spiele werbefreie Lernspiele basierend auf multiplen Intelligenzen direkt im Browser in 6 Sprachen.", search: "Spiele suchen...", all: "Alle", play: "Spielen", easy: "Leicht", medium: "Mittel", hard: "Schwer", showing: "{n} Minispiele angezeigt" },
+        fr: { title: "Mini-jeux MultiMind", desc: "Jouez gratuitement sans publicité à nos mini-jeux éducatifs en 6 langues directement dans votre navigateur.", search: "Rechercher...", all: "Tous", play: "Jouer", easy: "Facile", medium: "Moyen", hard: "Difficile", showing: "{n} mini-jeux affichés" },
+        es: { title: "Minijuegos MultiMind", desc: "Juega sin anuncios a minijuegos educativos basados en inteligencias múltiples en 6 idiomas desde tu navegador.", search: "Buscar juegos...", all: "Todos", play: "Jugar", easy: "Fácil", medium: "Medio", hard: "Difícil", showing: "Mostrando {n} minijuegos" },
+        pt: { title: "Minijogos MultiMind", desc: "Jogue minijogos educativos sem anúncios baseados em inteligências múltiplas em 6 idiomas direto no navegador.", search: "Pesquisar jogos...", all: "Todos", play: "Jogar", easy: "Fácil", medium: "Médio", hard: "Difícil", showing: "Exibindo {n} minijogos" }
+      };
+
+      var INTEL_LABELS = {
+        SpatialInt: { tr: "Uzamsal", en: "Spatial", de: "Räumlich", fr: "Spatiale", es: "Espacial", pt: "Espacial" },
+        MathematicalInt: { tr: "Matematiksel", en: "Logical-Math", de: "Mathematisch", fr: "Logico-Math", es: "Matemática", pt: "Matemática" },
+        VerbalInt: { tr: "Sözel", en: "Linguistic", de: "Sprachlich", fr: "Linguistique", es: "Lingüística", pt: "Linguística" },
+        NaturalInt: { tr: "Doğasal", en: "Naturalist", de: "Natur", fr: "Naturaliste", es: "Naturalista", pt: "Naturalista" },
+        MusicalInt: { tr: "Müzikal", en: "Musical", de: "Musikalisch", fr: "Musicale", es: "Musical", pt: "Musical" },
+        KinestheticInt: { tr: "Kinestetik", en: "Kinesthetic", de: "Kinästhetisch", fr: "Kinesthésique", es: "Kinestésica", pt: "Cinestésica" },
+        SocialInt: { tr: "Sosyal", en: "Interpersonal", de: "Sozial", fr: "Interpersonnelle", es: "Interpersonal", pt: "Interpessoal" },
+        InnerInt: { tr: "İçsel", en: "Intrapersonal", de: "Intrapersonal", fr: "Intrapersonnelle", es: "Intrapersonal", pt: "Intrapessoal" },
+        ExistentialInt: { tr: "Varoluşsal", en: "Existential", de: "Existenziell", fr: "Existentielle", es: "Existencial", pt: "Existencial" }
+      };
+
+      function normalizeLang(code) {
+        var c = (code || "tr").trim().toLowerCase().split("-")[0];
+        if (c === "pr") c = "pt";
+        return UI_TEXT[c] ? c : "tr";
+      }
+
+      var params = new URLSearchParams(window.location.search || "");
+      var currentLang = normalizeLang(params.get("lang") || "tr");
+      var selectedIntel = "ALL";
+      var searchQuery = "";
+      var groupedGames = [];
+
+      var searchInput = document.getElementById("search-input");
+      var grid = document.getElementById("games-grid");
+      var filtersEl = document.getElementById("intel-filters");
+      var statsEl = document.getElementById("stats-bar");
+
+      function groupVariants(rawGames) {
+        var map = new Map();
+        for (var i = 0; i < rawGames.length; i++) {
+          var g = rawGames[i];
+          var match = g.key.match(/^(.*)_(1|2|3)$/);
+          var baseKey = match ? match[1] : g.key;
+          var levelIdx = match ? Number(match[2]) : 1;
+
+          if (!map.has(baseKey)) {
+            map.set(baseKey, { baseKey: baseKey, primary: g, variants: {} });
+          }
+          var group = map.get(baseKey);
+          group.variants[levelIdx] = g.key;
+          if (!group.primary.icon && g.icon) group.primary = g;
+        }
+        return Array.from(map.values());
+      }
+
+      function applyLanguageUI() {
+        var t = UI_TEXT[currentLang];
+        document.getElementById("hero-title").textContent = t.title;
+        document.getElementById("hero-desc").textContent = t.desc;
+        searchInput.placeholder = t.search;
+        renderFilters();
+        renderGrid();
+      }
+
+      function renderFilters() {
+        var t = UI_TEXT[currentLang];
+        var keys = ["ALL"].concat(Object.keys(INTEL_LABELS));
+        filtersEl.innerHTML = "";
+        keys.forEach(function (k) {
+          var btn = document.createElement("button");
+          var active = selectedIntel === k;
+          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold transition " +
+            (active ? "bg-[#0E7490] text-white" : "bg-white text-[#45586B] border border-[#0F1B26]/10 hover:border-[#0E7490]/50");
+          btn.textContent = k === "ALL" ? t.all : (INTEL_LABELS[k][currentLang] || k);
+          btn.onclick = function () { selectedIntel = k; renderFilters(); renderGrid(); };
+          filtersEl.appendChild(btn);
+        });
+      }
+
+      function renderGrid() {
+        var t = UI_TEXT[currentLang];
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = groupedGames.filter(function (item) {
+          var g = item.primary;
+          var loc = (g.locales && (g.locales[currentLang] || g.locales.en)) || {};
+          if (selectedIntel !== "ALL" && (g.intelligences || []).indexOf(selectedIntel) < 0) return false;
+          if (q) {
+            var hay = ((loc.title || "") + " " + (loc.details || "") + " " + item.baseKey).toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+
+        statsEl.textContent = t.showing.replace("{n}", filtered.length);
+        grid.innerHTML = "";
+
+        filtered.forEach(function (item) {
+          var g = item.primary;
+          var loc = (g.locales && (g.locales[currentLang] || g.locales.en)) || {};
+          var title = loc.title || item.baseKey;
+          var details = loc.details || "";
+          var defaultKey = item.variants[1] || Object.values(item.variants)[0] || g.key;
+          var langParam = currentLang.toUpperCase();
+
+          var card = document.createElement("div");
+          card.className = "rounded-2xl bg-white border border-[#0F1B26]/10 hover:border-[#0E7490]/50 p-4 flex flex-col justify-between transition shadow-sm hover:shadow-md";
+
+          var badges = (g.intelligences || []).slice(0, 3).map(function (intel) {
+            var label = (INTEL_LABELS[intel] && INTEL_LABELS[intel][currentLang]) || intel;
+            return '<span class="px-2 py-0.5 rounded-md bg-[#E0F4F8] text-[#0E7490] text-[11px] font-medium">' + label + "</span>";
+          }).join("");
+
+          var levelButtons = [1, 2, 3]
+            .filter(function (lvl) { return !!item.variants[lvl]; })
+            .map(function (lvl) {
+              var lbl = lvl === 1 ? t.easy : (lvl === 2 ? t.medium : t.hard);
+              var href = PLAY_BASE + "?game=" + encodeURIComponent(item.variants[lvl]) + "&lang=" + langParam;
+              return '<a href="' + href + '" class="px-2.5 py-1 rounded-lg bg-[#F4F8FB] hover:bg-[#0E7490] hover:text-white text-xs font-semibold text-[#45586B] transition">' + lbl + "</a>";
+            }).join("");
+
+          var iconHtml = g.icon
+            ? '<img src="' + ICONS_BASE + encodeURIComponent(g.icon) + '" alt="' + title + '" loading="lazy" class="w-16 h-16 rounded-xl object-contain bg-[#F4F8FB] p-1.5 border border-[#0F1B26]/10 shrink-0">'
+            : '<div class="w-16 h-16 rounded-xl bg-[#F4F8FB] flex items-center justify-center text-2xl shrink-0">🎮</div>';
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="flex items-start gap-3.5 mb-3">' +
+                iconHtml +
+                '<div class="min-w-0">' +
+                  '<h3 class="font-[\'Bricolage_Grotesque\'] text-base font-bold text-[#0F1B26] leading-snug line-clamp-2">' + title + "</h3>" +
+                  '<div class="flex flex-wrap gap-1.5 mt-1.5">' + badges + "</div>" +
+                "</div>" +
+              "</div>" +
+              '<p class="text-xs text-[#45586B] line-clamp-3 leading-relaxed mb-4">' + details + "</p>" +
+            "</div>" +
+            '<div class="pt-3 border-t border-[#0F1B26]/10 flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-1.5">' + levelButtons + "</div>" +
+              '<a href="' + PLAY_BASE + "?game=" + encodeURIComponent(defaultKey) + "&lang=" + langParam + '" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0">' + t.play + "</a>" +
+            "</div>";
+          grid.appendChild(card);
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        var item = e.target && e.target.closest ? e.target.closest(".lang-item[data-lang]") : null;
+        if (item) {
+          currentLang = normalizeLang(item.getAttribute("data-lang"));
+          applyLanguageUI();
+        }
+      });
+
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value;
+        renderGrid();
+      });
+
+      fetch(CATALOG_URL)
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          groupedGames = groupVariants(data.games || []);
+          applyLanguageUI();
+        })
+        .catch(function (err) {
+          grid.innerHTML = '<div class="col-span-full text-rose-600 text-sm">Katalog yüklenemedi: ' + err.message + "</div>";
+        });
+    })();
+  </script>
+</body>
+</html>
