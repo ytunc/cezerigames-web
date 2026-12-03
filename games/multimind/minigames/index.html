@@ -119,12 +119,16 @@
         var map = new Map();
         for (var i = 0; i < rawGames.length; i++) {
           var g = rawGames[i];
-          var lvlMatch = g.key.match(/_(1|2|3)$/);
-          var levelIdx = lvlMatch ? Number(lvlMatch[1]) : (g.level >= 1 && g.level <= 3 ? g.level : 1);
-          var baseKey = (g.baseName || g.key.replace(/^\d+_/, "").replace(/_(1|2|3|4|5)$/i, "")).toLowerCase();
+          var levelIdx = (g.level >= 1 && g.level <= 3) ? g.level : null;
+          if (!levelIdx) {
+            var lvlMatch = g.key.match(/(?:_|[^vV])(1|2|3)$/);
+            levelIdx = lvlMatch ? Number(lvlMatch[1]) : 1;
+          }
+          var rawBase = (g.baseName || g.key.replace(/^\d+_/, "")).trim();
+          var baseKey = rawBase.replace(/(?:_|([^vV]))[1-5]$/i, "$1").toLowerCase();
 
           if (!map.has(baseKey)) {
-            map.set(baseKey, { baseKey: baseKey, primary: g, variants: {} });
+            map.set(baseKey, { baseKey: baseKey, primary: g, variants: {}, selectedLevel: null });
           }
           var group = map.get(baseKey);
           if (!group.variants[levelIdx]) {
@@ -132,7 +136,11 @@
           }
           if (!group.primary.icon && g.icon) group.primary = g;
         }
-        return Array.from(map.values());
+        return Array.from(map.values()).map(function (group) {
+          var available = [1, 2, 3].filter(function (l) { return !!group.variants[l]; });
+          group.selectedLevel = available.length ? available[0] : 1;
+          return group;
+        });
       }
 
       function applyLanguageUI() {
@@ -181,7 +189,8 @@
           var loc = (g.locales && (g.locales[currentLang] || g.locales.en)) || {};
           var title = loc.title || item.baseKey;
           var details = loc.details || "";
-          var defaultKey = item.variants[1] || Object.values(item.variants)[0] || g.key;
+          var selectedLvl = item.selectedLevel || 1;
+          var selectedKey = item.variants[selectedLvl] || Object.values(item.variants)[0] || g.key;
           var langParam = currentLang.toUpperCase();
 
           var card = document.createElement("div");
@@ -198,8 +207,11 @@
             .filter(function (lvl) { return !!item.variants[lvl]; })
             .map(function (lvl) {
               var lbl = lvl === 1 ? t.easy : (lvl === 2 ? t.medium : t.hard);
-              var href = PLAY_BASE + "?game=" + encodeURIComponent(item.variants[lvl]) + "&lang=" + langParam;
-              return '<a href="' + href + '" class="px-2.5 py-1 rounded-lg bg-[#F4F8FB] hover:bg-[#0E7490] hover:text-white text-xs font-semibold text-[#45586B] transition">' + lbl + "</a>";
+              var isSelected = lvl === selectedLvl;
+              var cls = isSelected
+                ? "bg-white text-[#0E7490] shadow-sm font-semibold"
+                : "text-[#64788B] hover:text-[#0F1B26] font-medium";
+              return '<button type="button" data-level="' + lvl + '" class="level-btn px-2 py-1 rounded-md text-[11px] transition ' + cls + '">' + lbl + "</button>";
             }).join("");
 
           var iconHtml = g.icon
@@ -218,9 +230,25 @@
               '<p class="text-xs text-[#45586B] line-clamp-3 leading-relaxed mb-4">' + details + "</p>" +
             "</div>" +
             '<div class="pt-3 border-t border-[#0F1B26]/10 flex items-center justify-between gap-2">' +
-              '<div class="flex items-center gap-1.5">' + levelButtons + "</div>" +
-              '<a href="' + PLAY_BASE + "?game=" + encodeURIComponent(defaultKey) + "&lang=" + langParam + '" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0">' + t.play + "</a>" +
+              '<div class="inline-flex items-center p-0.5 rounded-lg bg-[#F4F8FB] border border-[#0F1B26]/10">' + levelButtons + "</div>" +
+              '<a href="' + PLAY_BASE + "?game=" + encodeURIComponent(selectedKey) + "&lang=" + langParam + '" class="play-btn btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0">' + t.play + "</a>" +
             "</div>";
+
+          var playLink = card.querySelector(".play-btn");
+          card.querySelectorAll(".level-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var lvl = Number(btn.getAttribute("data-level"));
+              item.selectedLevel = lvl;
+              var key = item.variants[lvl] || selectedKey;
+              playLink.href = PLAY_BASE + "?game=" + encodeURIComponent(key) + "&lang=" + langParam;
+              card.querySelectorAll(".level-btn").forEach(function (b) {
+                var active = Number(b.getAttribute("data-level")) === lvl;
+                b.className = "level-btn px-2 py-1 rounded-md text-[11px] transition " +
+                  (active ? "bg-white text-[#0E7490] shadow-sm font-semibold" : "text-[#64788B] hover:text-[#0F1B26] font-medium");
+              });
+            });
+          });
+
           grid.appendChild(card);
         });
       }
