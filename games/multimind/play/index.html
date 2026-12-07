@@ -369,6 +369,19 @@
       }
 
       var BUILD_VERSION = "1.5.25-16";
+      var isDebugMode = /[?&]debug=1(&|$)/.test(window.location.search || "");
+      if (isDebugMode) {
+        var erudaScript = document.createElement("script");
+        erudaScript.src = "https://cdn.jsdelivr.net/npm/eruda";
+        erudaScript.onload = function () { if (window.eruda) eruda.init(); };
+        document.head.appendChild(erudaScript);
+        window.addEventListener("error", function (ev) {
+          console.error("[MM-ERR]", ev.message, ev.filename, ev.lineno);
+        });
+        window.addEventListener("unhandledrejection", function (ev) {
+          console.error("[MM-REJ]", ev.reason);
+        });
+      }
       var loaderScript = document.createElement("script");
       loaderScript.src = CDN_BASE + "/Build/WebGL.loader.js?v=" + BUILD_VERSION;
       loaderScript.onload = function () {
