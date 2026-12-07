@@ -266,8 +266,10 @@
       var fsBtn = document.querySelector("#fullscreen-btn");
       var fsExitBtn = document.querySelector("#fs-exit-btn");
 
-      var isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "")
-        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+      var isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent || "")
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isMobileDevice = isAppleMobile
+        || /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "")
         || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && Math.min(window.screen.width, window.screen.height) <= 900);
 
       function getNativeFsElement() {
@@ -367,7 +369,7 @@
         document.addEventListener("pointerup", upgradeToNativeOnFirstTap, { once: true, passive: true });
       }
 
-      var BUILD_VERSION = "1.5.25-14";
+      var BUILD_VERSION = "1.5.25-15";
       var loaderScript = document.createElement("script");
       loaderScript.src = CDN_BASE + "/Build/WebGL.loader.js?v=" + BUILD_VERSION;
       loaderScript.onload = function () {
@@ -380,11 +382,15 @@
           companyName: "CezeriGames",
           productName: "MultiMind Kids Brain Games",
           productVersion: BUILD_VERSION,
-          devicePixelRatio: isMobileDevice ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+          devicePixelRatio: isAppleMobile ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2),
+          cacheControl: function (url) {
+            if (isAppleMobile) return "no-store";
+            return (url && (url.indexOf(".data") >= 0 || url.indexOf(".bundle") >= 0)) ? "must-revalidate" : "no-store";
+          },
           webglContextAttributes: {
             preserveDrawingBuffer: false,
-            powerPreference: isMobileDevice ? "low-power" : "high-performance",
-            antialias: !isMobileDevice
+            powerPreference: isAppleMobile ? "low-power" : "high-performance",
+            antialias: !isAppleMobile
           }
         }, function (progress) {
           var pct = Math.round(progress * 100);
