@@ -102,7 +102,7 @@
 
     var drawer = document.createElement("div");
     drawer.id = "mm-quick-drawer";
-    drawer.style.cssText = "position:fixed;inset:0;z-index:80;display:none;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);justify-content:flex-end;";
+    drawer.style.cssText = "position:fixed;inset:0;z-index:120;display:none;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);justify-content:flex-end;";
     drawer.innerHTML =
       '<div style="width:min(420px,92vw);height:100%;background:#0f172a;color:#f8fafc;border-left:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;font-family:\'Plus Jakarta Sans\',sans-serif;">' +
         '<div style="padding:14px 16px;border-bottom:1px solid rgba(148,163,184,0.16);display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
@@ -205,7 +205,7 @@
       banner = document.createElement("div");
       banner.id = "mm-web-complete-banner";
       banner.style.cssText =
-        "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;" +
+        "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;" +
         "display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;" +
         "background:rgba(15,23,42,0.94);border:1px solid rgba(56,189,248,0.45);" +
         "color:#f8fafc;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;backdrop-filter:blur(8px);box-shadow:0 12px 32px rgba(0,0,0,0.35);";

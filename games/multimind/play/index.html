@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>MultiMind Kids — Tarayıcıda Oyna | Cezeri Games</title>
   <meta name="description" content="MultiMind Kids: Brain Games oyununu kurulum gerektirmeden doğrudan tarayıcınızda yatay ekranda oynayın.">
 
@@ -34,19 +37,74 @@
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(15, 27, 38, 0.22);
     }
-    .player-stage:fullscreen {
+    .player-stage:fullscreen,
+    .player-stage:-webkit-full-screen,
+    body.mm-immersive-fs .player-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
       border-radius: 0;
+      border: none;
+      margin: 0;
+      box-shadow: none;
       width: 100vw;
       max-width: 100vw;
       height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
       aspect-ratio: auto;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #0b1220;
     }
-    .player-stage:fullscreen #unity-canvas {
-      width: min(100vw, calc(100vh * 1.5));
-      height: min(100vh, calc(100vw / 1.5));
+    .player-stage:fullscreen #unity-canvas,
+    .player-stage:-webkit-full-screen #unity-canvas,
+    body.mm-immersive-fs #unity-canvas {
+      width: 100%;
+      height: 100%;
+    }
+    html.mm-immersive-fs,
+    body.mm-immersive-fs {
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: #0b1220;
+    }
+    body.mm-immersive-fs header,
+    body.mm-immersive-fs main > div:first-child {
+      display: none !important;
+    }
+    body.mm-immersive-fs main {
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: none !important;
+    }
+    #fs-exit-btn {
+      display: none;
+      position: absolute;
+      top: max(10px, env(safe-area-inset-top));
+      right: max(10px, env(safe-area-inset-right));
+      z-index: 25;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.58);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    #fs-exit-btn:hover {
+      background: rgba(15, 23, 42, 0.85);
+    }
+    .player-stage:fullscreen #fs-exit-btn,
+    .player-stage:-webkit-full-screen #fs-exit-btn,
+    body.mm-immersive-fs #fs-exit-btn {
+      display: inline-flex;
     }
     #unity-canvas {
       width: 100%;
@@ -106,7 +164,7 @@
     }
   </style>
 </head>
-<body data-page-title-key="page_title_play" class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
+<body data-page-title-key="page_title_play" data-meta-desc-key="meta_desc_play" class="bg-[#F4F8FB] text-[#0F1B26] antialiased selection:bg-[#E0F4F8] selection:text-[#0E7490]">
 
   <!-- Header -->
   <header class="fixed top-0 left-0 right-0 z-50 site-header">
@@ -121,7 +179,7 @@
           &larr; MultiMind Kids
         </a>
         <span class="hidden sm:inline text-[#64788B]/50">/</span>
-        <a href="../minigames/index.html" class="hidden sm:inline text-sm font-medium text-[#0E7490] hover:underline transition-colors">
+        <a href="../minigames/index.html" class="hidden sm:inline text-sm font-medium text-[#0E7490] hover:underline transition-colors" data-i18n="mini_games_btn">
           Mini Games
         </a>
       </div>
@@ -143,7 +201,7 @@
             <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="DE"><span>Deutsch</span><span class="font-mono-num text-[11px] opacity-70">DE</span></button>
             <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="FR"><span>Français</span><span class="font-mono-num text-[11px] opacity-70">FR</span></button>
             <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="ES"><span>Español</span><span class="font-mono-num text-[11px] opacity-70">ES</span></button>
-            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="PR"><span>Português</span><span class="font-mono-num text-[11px] opacity-70">PT</span></button>
+            <button type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2 text-xs text-[#45586B] hover:bg-[#F4F8FB] text-left" data-lang="PT"><span>Português</span><span class="font-mono-num text-[11px] opacity-70">PT</span></button>
           </div>
         </div>
       </div>
@@ -173,6 +231,9 @@
     <!-- 16:9 Landscape WebGL Player Stage -->
     <div id="game-container" class="player-stage border border-[#0F1B26]/10">
       <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <button id="fs-exit-btn" type="button" aria-label="Tam ekrandan çık" title="Tam ekrandan çık">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4H4M15 9V4h5M9 15v5H4M15 15v5h5"/></svg>
+      </button>
       <div id="loading-overlay">
         <img src="../../../assets/images/logo.png" alt="MultiMind" class="w-16 h-16 mb-3 object-contain">
         <div class="text-lg sm:text-xl font-semibold mb-4 font-['Bricolage_Grotesque']">MultiMind Kids Brain Games</div>
@@ -201,20 +262,108 @@
       var fill = document.querySelector("#progress-fill");
       var text = document.querySelector("#progress-text");
       var fsBtn = document.querySelector("#fullscreen-btn");
+      var fsExitBtn = document.querySelector("#fs-exit-btn");
+
+      var isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "")
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+        || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && Math.min(window.screen.width, window.screen.height) <= 900);
+
+      function getNativeFsElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+      }
+
+      function requestNativeFs(el) {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (!req) return Promise.reject(new Error("Fullscreen API not supported"));
+        try {
+          var res = req.call(el);
+          return (res && typeof res.then === "function") ? res : Promise.resolve();
+        } catch (err) {
+          return Promise.reject(err);
+        }
+      }
+
+      function exitNativeFs() {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (!exit) return Promise.resolve();
+        try {
+          var res = exit.call(document);
+          return (res && typeof res.then === "function") ? res : Promise.resolve();
+        } catch (err) {
+          return Promise.resolve();
+        }
+      }
+
+      function setImmersiveFs(active) {
+        document.documentElement.classList.toggle("mm-immersive-fs", !!active);
+        document.body.classList.toggle("mm-immersive-fs", !!active);
+        if (active) {
+          try { window.scrollTo(0, 1); } catch (e) {}
+        }
+      }
+
+      function enterFullscreen() {
+        setImmersiveFs(true);
+        if (!getNativeFsElement()) {
+          requestNativeFs(container).then(function () {
+            if (screen.orientation && screen.orientation.lock) {
+              screen.orientation.lock("landscape").catch(function () {});
+            }
+          }).catch(function () {
+            // iOS Safari vb. native Fullscreen desteklemeyen cihazlarda CSS tam ekran (mm-immersive-fs) aktif kalir
+          });
+        }
+      }
+
+      function exitFullscreen() {
+        setImmersiveFs(false);
+        if (getNativeFsElement()) {
+          exitNativeFs().catch(function () {});
+        }
+      }
 
       fsBtn.addEventListener("click", function () {
-        if (!document.fullscreenElement) {
-          if (container.requestFullscreen) {
-            container.requestFullscreen().then(function () {
+        if (document.body.classList.contains("mm-immersive-fs") || getNativeFsElement()) {
+          exitFullscreen();
+        } else {
+          enterFullscreen();
+        }
+      });
+
+      if (fsExitBtn) {
+        fsExitBtn.addEventListener("click", function () {
+          exitFullscreen();
+        });
+      }
+
+      document.addEventListener("fullscreenchange", function () {
+        if (!getNativeFsElement() && !isMobileDevice) {
+          setImmersiveFs(false);
+        }
+      });
+      document.addEventListener("webkitfullscreenchange", function () {
+        if (!getNativeFsElement() && !isMobileDevice) {
+          setImmersiveFs(false);
+        }
+      });
+
+      if (isMobileDevice) {
+        setImmersiveFs(true);
+        var upgradedNativeOnTap = false;
+        var upgradeToNativeOnFirstTap = function () {
+          if (upgradedNativeOnTap) return;
+          upgradedNativeOnTap = true;
+          if (document.body.classList.contains("mm-immersive-fs") && !getNativeFsElement()) {
+            requestNativeFs(container).then(function () {
               if (screen.orientation && screen.orientation.lock) {
                 screen.orientation.lock("landscape").catch(function () {});
               }
             }).catch(function () {});
           }
-        } else if (document.exitFullscreen) {
-          document.exitFullscreen().catch(function () {});
-        }
-      });
+        };
+        document.addEventListener("touchend", upgradeToNativeOnFirstTap, { once: true, passive: true });
+        document.addEventListener("pointerup", upgradeToNativeOnFirstTap, { once: true, passive: true });
+      }
 
       var BUILD_VERSION = "1.5.25-11";
       var loaderScript = document.createElement("script");
@@ -229,7 +378,7 @@
           companyName: "CezeriGames",
           productName: "MultiMind Kids Brain Games",
           productVersion: BUILD_VERSION,
-          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+          devicePixelRatio: isMobileDevice ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2)
         }, function (progress) {
           var pct = Math.round(progress * 100);
           fill.style.width = pct + "%";
