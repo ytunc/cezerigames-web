@@ -378,7 +378,12 @@
           companyName: "CezeriGames",
           productName: "MultiMind Kids Brain Games",
           productVersion: BUILD_VERSION,
-          devicePixelRatio: isMobileDevice ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2)
+          devicePixelRatio: isMobileDevice ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+          webglContextAttributes: {
+            preserveDrawingBuffer: false,
+            powerPreference: isMobileDevice ? "low-power" : "high-performance",
+            antialias: !isMobileDevice
+          }
         }, function (progress) {
           var pct = Math.round(progress * 100);
           fill.style.width = pct + "%";
