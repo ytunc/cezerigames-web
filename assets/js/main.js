@@ -131,3 +131,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// 5. Background WebGL Prefetch on Home & MultiMind Pages
+(function () {
+  var p = window.location.pathname || '/';
+  var shouldPrefetch = (p === '/' || p === '/index.html' || p === '/games/multimind/' || p === '/games/multimind/index.html');
+  if (!shouldPrefetch) return;
+
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.saveData) return;
+
+  var BUILD_VERSION = '1.5.25-23';
+  var BASE = '/games/multimind/play/Build';
+  var files = [
+    BASE + '/WebGL.loader.js?v=' + BUILD_VERSION,
+    BASE + '/WebGL.framework.js.unityweb?v=' + BUILD_VERSION,
+    BASE + '/WebGL.wasm.unityweb?v=' + BUILD_VERSION,
+    BASE + '/WebGL.data.unityweb.part1?v=' + BUILD_VERSION,
+    BASE + '/WebGL.data.unityweb.part2?v=' + BUILD_VERSION
+  ];
+
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var idx = 0;
+      function next() {
+        if (idx >= files.length) return;
+        var url = files[idx++];
+        fetch(url, { priority: 'low', credentials: 'same-origin' })
+          .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+          .catch(function () {})
+          .finally(next);
+      }
+      next();
+    }, 1500);
+  });
+})();
