@@ -240,6 +240,7 @@
         <div class="text-lg sm:text-xl font-semibold mb-4 font-['Bricolage_Grotesque']">MultiMind Kids Brain Games</div>
         <div class="bar-bg"><div id="progress-fill" class="bar-fill"></div></div>
         <div id="progress-text" class="mt-2.5 text-xs font-mono-num opacity-90">0%</div>
+        <div id="loading-notice" class="mt-3 max-w-md px-4 text-center text-xs sm:text-sm text-white/80 leading-relaxed">Şu anda sunucuda yoğunluk bulunuyor. İlk açılış biraz zaman alabilir, lütfen bekleyin...</div>
       </div>
     </div>
   </main>
@@ -262,6 +263,27 @@
       var overlay = document.querySelector("#loading-overlay");
       var fill = document.querySelector("#progress-fill");
       var text = document.querySelector("#progress-text");
+      var noticeEl = document.querySelector("#loading-notice");
+      var loadingNotices = {
+        TR: "Şu anda sunucuda yoğunluk bulunuyor. İlk açılış biraz zaman alabilir, lütfen bekleyin...",
+        EN: "There are currently many players on the server. First launch may take a little while, please wait...",
+        DE: "Derzeit spielen viele Nutzer gleichzeitig. Der erste Start kann etwas dauern, bitte warten...",
+        FR: "De nombreux joueurs sont actuellement connectés. Le premier lancement peut prendre un peu de temps, veuillez patienter...",
+        ES: "Hay muchos jugadores conectados en este momento. El primer inicio puede tardar un poco, por favor espera...",
+        PT: "Há muitos jogadores conectados no momento. A primeira inicialização pode levar um pouco mais, aguarde..."
+      };
+      function syncLoadingNotice() {
+        if (!noticeEl) return;
+        var lbl = document.querySelector(".lang-current-label");
+        var code = (lbl && lbl.textContent ? lbl.textContent.trim().toUpperCase() : "") || "TR";
+        noticeEl.textContent = loadingNotices[code] || loadingNotices.EN;
+      }
+      syncLoadingNotice();
+      document.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest(".lang-item")) {
+          setTimeout(syncLoadingNotice, 20);
+        }
+      });
       var fsBtn = document.querySelector("#fullscreen-btn");
       var fsExitBtn = document.querySelector("#fs-exit-btn");
 
