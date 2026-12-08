@@ -368,7 +368,8 @@
         document.addEventListener("pointerup", upgradeToNativeOnFirstTap, { once: true, passive: true });
       }
 
-      var BUILD_VERSION = "1.5.25-22";
+      var BUILD_VERSION = "1.5.25-23";
+      var LOCAL_BUILD_BASE = "./Build";
       var isDebugMode = /[?&]debug=1(&|$)/.test(window.location.search || "");
       if (isDebugMode) {
         var dbgBox = document.createElement("div");
@@ -390,32 +391,87 @@
         window.addEventListener("unhandledrejection", function (ev) { dbgLog("REJ", [ev.reason]); });
         canvas.addEventListener("webglcontextlost", function (ev) { dbgLog("WEBGL_LOST", ["context lost"]); });
       }
-      var loaderScript = document.createElement("script");
-      loaderScript.src = CDN_BASE + "/Build/WebGL.loader.js?v=" + BUILD_VERSION;
-      loaderScript.onload = function () {
-        createUnityInstance(canvas, {
-          arguments: [],
-          dataUrl: CDN_BASE + "/Build/WebGL.data.unityweb?v=" + BUILD_VERSION,
-          frameworkUrl: CDN_BASE + "/Build/WebGL.framework.js.unityweb?v=" + BUILD_VERSION,
-          codeUrl: CDN_BASE + "/Build/WebGL.wasm.unityweb?v=" + BUILD_VERSION,
-          streamingAssetsUrl: CDN_BASE + "/StreamingAssets_1.5.25-22",
-          companyName: "CezeriGames",
-          productName: "MultiMind Kids Brain Games",
-          productVersion: BUILD_VERSION,
-          devicePixelRatio: isAppleMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2),
-          cacheControl: function (url) {
-            if (isAppleMobile) return "no-store";
-            return (url && (url.indexOf(".data") >= 0 || url.indexOf(".bundle") >= 0)) ? "must-revalidate" : "no-store";
-          },
-          webglContextAttributes: {
-            preserveDrawingBuffer: false,
-            powerPreference: isAppleMobile ? "low-power" : "high-performance",
-            antialias: !isAppleMobile
+      function fetchWithProgress(url, onChunk) {
+        return fetch(url).then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status + " for " + url);
+          var total = parseInt(resp.headers.get("content-length") || "0", 10) || 0;
+          if (!resp.body || !resp.body.getReader) {
+            return resp.arrayBuffer().then(function (buf) {
+              onChunk(buf.byteLength, buf.byteLength);
+              return buf;
+            });
           }
-        }, function (progress) {
-          var pct = Math.round(progress * 100);
+          var reader = resp.body.getReader();
+          var chunks = [];
+          var loaded = 0;
+          function pump() {
+            return reader.read().then(function (res) {
+              if (res.done) {
+                var merged = new Uint8Array(loaded);
+                var offset = 0;
+                for (var i = 0; i < chunks.length; i++) {
+                  merged.set(chunks[i], offset);
+                  offset += chunks[i].byteLength;
+                }
+                return merged.buffer;
+              }
+              chunks.push(res.value);
+              loaded += res.value.byteLength;
+              onChunk(loaded, total || loaded);
+              return pump();
+            });
+          }
+          return pump();
+        });
+      }
+
+      var loaderScript = document.createElement("script");
+      loaderScript.src = LOCAL_BUILD_BASE + "/WebGL.loader.js?v=" + BUILD_VERSION;
+      loaderScript.onload = function () {
+        var p1Loaded = 0, p1Total = 22458153;
+        var p2Loaded = 0, p2Total = 22458152;
+        function updateSplitProgress() {
+          var ratio = Math.min(1, (p1Loaded + p2Loaded) / (p1Total + p2Total));
+          var pct = Math.round(ratio * 70);
           fill.style.width = pct + "%";
           text.textContent = pct + "%";
+        }
+        Promise.all([
+          fetchWithProgress(LOCAL_BUILD_BASE + "/WebGL.data.unityweb.part1?v=" + BUILD_VERSION, function (l, t) { p1Loaded = l; if (t) p1Total = t; updateSplitProgress(); }),
+          fetchWithProgress(LOCAL_BUILD_BASE + "/WebGL.data.unityweb.part2?v=" + BUILD_VERSION, function (l, t) { p2Loaded = l; if (t) p2Total = t; updateSplitProgress(); })
+        ]).then(function (parts) {
+          var dataBlob = new Blob([parts[0], parts[1]], { type: "application/octet-stream" });
+          var dataBlobUrl = URL.createObjectURL(dataBlob);
+          return createUnityInstance(canvas, {
+            arguments: [],
+            dataUrl: dataBlobUrl,
+            frameworkUrl: LOCAL_BUILD_BASE + "/WebGL.framework.js.unityweb?v=" + BUILD_VERSION,
+            codeUrl: LOCAL_BUILD_BASE + "/WebGL.wasm.unityweb?v=" + BUILD_VERSION,
+            streamingAssetsUrl: CDN_BASE + "/StreamingAssets_1.5.25-23",
+            companyName: "CezeriGames",
+            productName: "MultiMind Kids Brain Games",
+            productVersion: BUILD_VERSION,
+            devicePixelRatio: isAppleMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+            cacheControl: function (url) {
+              if (isAppleMobile) return "no-store";
+              return (url && url.indexOf(".bundle") >= 0) ? "must-revalidate" : "no-store";
+            },
+            webglContextAttributes: {
+              preserveDrawingBuffer: false,
+              powerPreference: isAppleMobile ? "low-power" : "high-performance",
+              antialias: !isAppleMobile
+            }
+          }, function (progress) {
+            var pct = Math.max(70, Math.round(70 + progress * 30));
+            fill.style.width = pct + "%";
+            text.textContent = pct + "%";
+          }).then(function (instance) {
+            URL.revokeObjectURL(dataBlobUrl);
+            return instance;
+          }, function (err) {
+            URL.revokeObjectURL(dataBlobUrl);
+            throw err;
+          });
         }).then(function (instance) {
           window.unityInstance = instance;
           overlay.classList.add("hidden");
@@ -426,7 +482,7 @@
         });
       };
       loaderScript.onerror = function () {
-        text.textContent = "Oyun dosyaları CDN'den yüklenemedi (" + CDN_BASE + ").";
+        text.textContent = "Oyun dosyaları yüklenemedi.";
       };
       document.body.appendChild(loaderScript);
     })();
