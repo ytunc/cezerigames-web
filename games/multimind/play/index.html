@@ -395,7 +395,7 @@
         document.addEventListener("pointerup", upgradeToNativeOnFirstTap, { once: true, passive: true });
       }
 
-      var BUILD_VERSION = "1.5.25-23";
+      var BUILD_VERSION = "1.5.30";
       var LOCAL_BUILD_BASE = "./Build";
       var isDebugMode = /[?&]debug=1(&|$)/.test(window.location.search || "");
       if (isDebugMode) {
@@ -455,8 +455,8 @@
       var loaderScript = document.createElement("script");
       loaderScript.src = LOCAL_BUILD_BASE + "/WebGL.loader.js?v=" + BUILD_VERSION;
       loaderScript.onload = function () {
-        var p1Loaded = 0, p1Total = 22458153;
-        var p2Loaded = 0, p2Total = 22458152;
+        var p1Loaded = 0, p1Total = 22549746;
+        var p2Loaded = 0, p2Total = 22549745;
         function updateSplitProgress() {
           var ratio = Math.min(1, (p1Loaded + p2Loaded) / (p1Total + p2Total));
           var pct = Math.round(ratio * 70);
@@ -474,7 +474,7 @@
             dataUrl: dataBlobUrl,
             frameworkUrl: LOCAL_BUILD_BASE + "/WebGL.framework.js.unityweb?v=" + BUILD_VERSION,
             codeUrl: LOCAL_BUILD_BASE + "/WebGL.wasm.unityweb?v=" + BUILD_VERSION,
-            streamingAssetsUrl: CDN_BASE + "/StreamingAssets_1.5.25-23",
+            streamingAssetsUrl: CDN_BASE + "/StreamingAssets",
             companyName: "CezeriGames",
             productName: "MultiMind Kids Brain Games",
             productVersion: BUILD_VERSION,
