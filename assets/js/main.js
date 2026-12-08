@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (conn && conn.saveData) return;
 
-  var BUILD_VERSION = '1.5.25-23';
+  var BUILD_VERSION = '1.5.30';
   var BASE = '/games/multimind/play/Build';
   var files = [
     BASE + '/WebGL.loader.js?v=' + BUILD_VERSION,
