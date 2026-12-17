@@ -395,7 +395,7 @@
         document.addEventListener("pointerup", upgradeToNativeOnFirstTap, { once: true, passive: true });
       }
 
-      var BUILD_VERSION = "1.5.37";
+      var BUILD_VERSION = "1.5.38";
       var LOCAL_BUILD_BASE = "./Build";
       var isDebugMode = /[?&]debug=1(&|$)/.test(window.location.search || "");
       if (isDebugMode) {
@@ -455,8 +455,8 @@
       var loaderScript = document.createElement("script");
       loaderScript.src = LOCAL_BUILD_BASE + "/WebGL.loader.js?v=" + BUILD_VERSION;
       loaderScript.onload = function () {
-        var p1Loaded = 0, p1Total = 22173392;
-        var p2Loaded = 0, p2Total = 22173391;
+        var p1Loaded = 0, p1Total = 22348912;
+        var p2Loaded = 0, p2Total = 22348911;
         function updateSplitProgress() {
           var ratio = Math.min(1, (p1Loaded + p2Loaded) / (p1Total + p2Total));
           var pct = Math.round(ratio * 70);
